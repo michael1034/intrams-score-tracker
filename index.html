@@ -25,35 +25,52 @@
   </header>
 
   <main id="home">
-    <section id="leaderboard" class="section">
-      <div class="hero">
-        <div>
-          <h1>VIVOMARISTA: University Intramurals 2026</h1>
-          <p>Sample data only</p>
-        </div>
-        <div class="hero-right">
-          <h2 id="lead-text"></h2>
-          <a href="#history" class="outline-btn">See Latest Updates &rsaquo;</a>
-        </div>
+  <section id="leaderboard" class="section">
+    <div class="hero">
+      <div>
+        <h1>VIVOMARISTA: University Intramurals 2026</h1>
+        <p>Sample data only</p>
       </div>
-      <div class="chart" id="chart"></div>
-    </section>
+      <div class="hero-right">
+        <h2 id="lead-text"></h2>
+        <a href="#history" class="outline-btn">See Latest Updates &rsaquo;</a>
+      </div>
+    </div>
+    <div class="chart" id="chart"></div>
+  </section>
 
-    <section id="schedule" class="section"><h2>Schedule</h2></section>
-    <section id="history" class="section"><h2>Latest Results</h2></section>
-    <section id="organizations" class="section"><h2>Organizations</h2></section>
-    <section id="faqs" class="section">
-      <h2>Questions</h2>
-      <details>
-        <summary>Why is a result not here yet?</summary>
-        <p>Results are published only after COA verifies them and the release delay has passed.</p>
-      </details>
-      <details>
-        <summary>Who decides the official results?</summary>
-        <p>Only COA approves, rejects or corrects an official result.</p>
-      </details>
-    </section>
-  </main>
+  <section id="schedule" class="section">
+    <h2>Kislap: University Intramurals 2026<br>Detailed Schedule of Events</h2>
+    <div class="tools">
+      <input type="search" id="search" placeholder="Search..." aria-label="Search events">
+      <div>
+        <button type="button" class="filter acads" data-cat="acads">ACADS</button>
+        <button type="button" class="filter sports" data-cat="sports">SPORTS</button>
+        <button type="button" class="filter socio" data-cat="socio">SOCIO</button>
+        <button type="button" class="filter hiyas" data-cat="hiyas">HIYAS</button>
+      </div>
+    </div>
+    <div id="days"></div>
+    <div class="pager">
+      <button type="button" id="prev">&lsaquo; Prev</button>
+      <button type="button" id="next">Next &rsaquo;</button>
+    </div>
+  </section>
+
+  <section id="history" class="section"><h2>Latest Results</h2></section>
+  <section id="organizations" class="section"><h2>Organizations</h2></section>
+  <section id="faqs" class="section">
+    <h2>Questions</h2>
+    <details>
+      <summary>Why is a result not here yet?</summary>
+      <p>Results are published only after COA verifies them and the release delay has passed.</p>
+    </details>
+    <details>
+      <summary>Who decides the official results?</summary>
+      <p>Only COA approves, rejects or corrects an official result.</p>
+    </details>
+  </section>
+</main>
 
   <script src="script.js"></script>
 </body>

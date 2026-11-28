@@ -120,3 +120,19 @@ body.tv .chart { height: 65vh; }
   .bar { font-size: 0.8rem; }
   .bar span { font-size: 0.55rem; }
 }
+
+.tools { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+#search { padding: 8px 14px; border-radius: 20px; border: 1px solid #10243a; }
+.filter { border: 2px solid transparent; border-radius: 20px; padding: 5px 10px; cursor: pointer; }
+.filter.active { border-color: currentColor; font-weight: bold; }
+.acads { background: #f6c9da; color: #10243a; }
+.sports { background: #9fdcf5; color: #10243a; }
+.socio { background: #b5ebc0; color: #10243a; }
+.hiyas { background: #f7e7a1; color: #10243a; }
+table { width: 100%; table-layout: fixed; border-collapse: collapse; margin-top: 16px; text-align: center; }
+caption { background: #f0a93c; color: #10243a; padding: 10px; font-weight: bold; }
+th { background: #10243a; color: white; padding: 8px; }
+td { border: 1px solid #889; padding: 8px 4px; background: #fbf8e9; color: #10243a; }
+td.acads { background: #f6c9da; }
+td.sports { background: #9fdcf5; }
+.pager { display: flex; justify-content: center; gap: 10px; margin-top: 12px; }
