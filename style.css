@@ -1,19 +1,44 @@
+/* =====================================================
+   BASE
+   ===================================================== */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 110px; /* keeps linked sections below the sticky navbar */
+}
+
 body {
   margin: 0;
   min-height: 100vh;
-  background: linear-gradient(to bottom, #14578A, green, #FAFF4A);
-  font-family: 'Arial', sans-serif;
+  background: linear-gradient(45deg, #1A0B6B 0%, #14578A 20%, #6FD08C 55%, #FAFF4A 100%);
+  background-attachment: fixed;
+  font-family: 'Inter', sans-serif;
 }
 
+/* =====================================================
+   NAVBAR
+   ===================================================== */
 .navbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 10px 20px;
-  background-color: #72D9CC;
+  padding: 30px 20px;
+  background: linear-gradient(90deg, #78E0D0 0%, #8CD6C4 50%, #B8E8E0 100%);
   border-bottom-left-radius: 20px;
   position: sticky;
   top: 0;
+  z-index: 100;
+}
+
+.logo {
+  color: #fff;
+  text-decoration: none;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.logo img {
+  display: block;
+  height: 60px;
 }
 
 .nav-links {
@@ -25,21 +50,761 @@ body {
 }
 
 .nav-links a {
-  color: white;
+  color: #fff;
   text-decoration: none;
-  font-size: 18px;
+  font-size: 20px;
+}
+
+.nav-links a:hover {
+  text-decoration: underline;
+}
+
+.nav-buttons {
+  display: flex;
+  gap: 12px;
 }
 
 .pill-btn {
-  background: transparent;
-  color: white;
-  border: 1px solid white;
-  border-radius: 20px;
-  padding: 5px 15px;
+  color: #fff;
+  background: linear-gradient(180deg, #7DE3B5, #4FD89A);
+  border: 1px solid #6FE0A8;
+  border-radius: 14px;
+  padding: 8px 18px;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: inherit;
   cursor: pointer;
 }
 
 .pill-btn:hover {
-    color: #72D9CC;
-    background: rgba(255, 255, 255, 0.3);
+  background: linear-gradient(180deg, #8FEAC1, #5FE0A6);
+}
+
+/* =====================================================
+   LEADERBOARD
+   ===================================================== */
+#leaderboard {
+  padding: 30px 5% 0;
+}
+
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.hero h1,
+.hero h2 {
+  margin: 0 0 10px;
+  font-size: 32px;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #000;
+}
+
+.hero p {
+  margin: 0 0 14px;
+  font-size: 18px;
+  color: #000;
+}
+
+.hero-right {
+  text-align: right;
+  max-width: 45%;
+}
+
+.live-pill,
+.updates-btn {
+  display: inline-block;
+  padding: 6px 22px;
+  border: 1px solid #000;
+  border-radius: 30px;
+  background: transparent;
+  color: #000;
+  font-size: 16px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.live-pill:hover,
+.updates-btn:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+/* ---------- Bars ---------- */
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 40px;
+  height: 70vh;
+}
+
+.bar {
+  position: relative;
+  flex: 1;
+  height: 60%; /* temporary; script.js overrides this */
+  border: 1px solid #000;
+  border-radius: 20px 20px 0 0;
+  text-align: center;
+  overflow: hidden;
+  transition: height 0.6s ease;
+}
+
+.score {
+  display: block;
+  padding-top: 14px;
+  font-size: 38px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #000;
+}
+
+.purple { background: linear-gradient(180deg, #E09BFF, #7B2FBF); }
+.yellow { background: linear-gradient(180deg, #FFF06A, #F7C81E); }
+.red    { background: linear-gradient(180deg, #F5671C, #D01015); }
+.orange { background: linear-gradient(180deg, #FFA97A, #F57C32); }
+.blue   { background: linear-gradient(180deg, #DDF6FF, #6FB8E0); }
+
+.purple .score { color: #fff; }
+
+/* =====================================================
+   SCHEDULE
+   ===================================================== */
+#schedule {
+  padding: 60px 5% 80px;
+}
+
+.schedule-title {
+  margin: 0 0 50px;
+  text-align: center;
+  font-family: 'Times New Roman', serif;
+  font-size: 36px;
+  line-height: 1.2;
+  color: #000;
+}
+
+/* ---------- Search and filters ---------- */
+.schedule-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding: 0 60px;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 350px;
+  max-width: 100%;
+  padding: 8px 16px;
+  border: 2px solid #000;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 20px;
+  font-family: 'Times New Roman', serif;
+  color: #000;
+}
+
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Times New Roman', serif;
+  font-size: 22px;
+}
+
+.chip {
+  padding: 4px 14px;
+  border: 2px solid #000;
+  border-radius: 20px;
+  font-size: 16px;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  color: #000;
+  transition: transform 0.15s ease;
+}
+
+.chip:hover {
+  transform: translateY(-2px);
+}
+
+.chip.acads  { background: #FFB3B3; }
+.chip.sports { background: #7FD8FF; }
+.chip.socio  { background: #A8F5C0; }
+.chip.hiyas  { background: #FFF0A0; }
+
+.chip.active {
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- Carousel wrapper (days stacked) ---------- */
+.carousel {
+  position: relative;
+  padding: 0 60px;
+}
+
+.slides {
+  width: 100%;
+}
+
+.day {
+  margin-bottom: 16px;
+}
+
+.day:last-child {
+  margin-bottom: 0;
+}
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  font-size: 40px;
+  font-weight: 700;
+  color: #000;
+  cursor: pointer;
+  padding: 10px;
+}
+
+.arrow.prev { left: 0; }
+.arrow.next { right: 0; }
+
+.arrow:hover {
+  opacity: 0.6;
+}
+
+/* ---------- Day table ---------- */
+.day-header {
+  margin: 0;
+  padding: 14px;
+  background: #F49E2B;
+  color: #fff;
+  font-family: 'Times New Roman', serif;
+  font-size: 30px;
+  font-weight: 400;
+  text-align: center;
+}
+
+.schedule-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+.schedule-table th {
+  padding: 14px;
+  background: #000;
+  color: #fff;
+  font-family: 'Times New Roman', serif;
+  font-size: 28px;
+  font-weight: 400;
+}
+
+.schedule-table td {
+  padding: 16px;
+  border: 1px solid #000;
+  text-align: center;
+  font-size: 18px;
+  color: #000;
+}
+
+.schedule-table td.time {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.schedule-table td.cat-acads  { background: #FFB3B3; }
+.schedule-table td.cat-sports { background: #7FD8FF; }
+.schedule-table td.cat-socio  { background: #A8F5C0; }
+.schedule-table td.cat-hiyas  { background: #FFF0A0; }
+
+/* ---------- Dash indicators ---------- */
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.dot {
+  width: 52px;
+  height: 10px;
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  background: #000;
+  opacity: 0.35;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.dot.active {
+  opacity: 1;
+}
+
+/* =====================================================
+   LATEST RESULTS
+   ===================================================== */
+#results {
+  padding: 40px 5% 100px;
+}
+
+.results-title {
+  margin: 0 0 30px;
+  text-align: center;
+  font-family: 'Times New Roman', serif;
+  font-size: 36px;
+  color: #fff;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px 20px;
+  max-width: 1150px;
+  margin: 0 auto;
+}
+
+.result-card {
+  padding: 14px 20px 20px;
+  border-radius: 20px;
+  background: #D9D9D9;
+}
+
+/* left column teal, right column gray, like the design */
+.result-card:nth-child(odd) {
+  background: linear-gradient(135deg, #7DE3CF 0%, #A5E39A 60%, #D6E07A 100%);
+}
+
+.result-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.result-head h3 {
+  margin: 0;
+  font-family: 'Times New Roman', serif;
+  font-size: 36px;
+  font-weight: 700;
+  color: #000;
+}
+
+.released {
+  margin-left: auto;
+  font-family: 'Times New Roman', serif;
+  font-size: 22px;
+  font-style: italic;
+  color: #000;
+}
+
+.tag {
+  padding: 2px 12px;
+  border: 2px solid #000;
+  border-radius: 20px;
+  font-size: 16px;
+  color: #000;
+}
+
+.tag.acads  { background: #FFB3B3; }
+.tag.sports { background: #7FD8FF; }
+.tag.socio  { background: #A8F5C0; }
+.tag.hiyas  { background: #FFF0A0; }
+.tag.other  { background: #E5E5E5; }
+
+.placings {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.placings li {
+  display: grid;
+  grid-template-columns: 70px 1fr 100px;
+  align-items: center;
+  padding: 8px 24px;
+  border-radius: 20px;
+  background: #C4C4C4;
+  font-size: 18px;
+  font-weight: 700;
+  color: #000;
+  text-align: center;
+}
+
+.placings .rank { text-align: left; }
+.placings .pts  { text-align: right; }
+
+/* =====================================================
+   MOBILE (all sections in one place)
+   ===================================================== */
+@media (max-width: 800px) {
+  html { scroll-padding-top: 150px; }
+
+  /* navbar */
+  .navbar {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    padding: 14px 16px;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .nav-links a { font-size: 16px; }
+
+  /* leaderboard */
+  .hero { flex-direction: column; }
+
+  .hero-right {
+    text-align: left;
+    max-width: 100%;
+  }
+
+  .hero h1,
+  .hero h2 { font-size: 24px; }
+
+  .bars { gap: 12px; }
+  .score { font-size: 20px; }
+
+  /* schedule */
+  .schedule-title { font-size: 24px; }
+
+  .schedule-controls { padding: 0 36px; }
+  .filters { flex-wrap: wrap; font-size: 18px; }
+
+  .carousel { padding: 0 36px; }
+  .arrow { font-size: 28px; padding: 4px; }
+
+  .day-header { font-size: 18px; }
+  .schedule-table th { font-size: 18px; }
+  .schedule-table td { font-size: 14px; padding: 10px 6px; }
+  .schedule-table td.time { font-size: 15px; }
+
+  .dots { gap: 8px; }
+  .dot { width: 28px; }
+
+  /* results */
+  .results-grid { grid-template-columns: 1fr; }
+  .result-head h3 { font-size: 24px; }
+  .released { font-size: 16px; }
+
+  .placings li {
+    grid-template-columns: 50px 1fr 80px;
+    padding: 8px 14px;
+    font-size: 15px;
+  }
+}
+
+/* =====================================================
+   LIGHT THEME (adds class "light" to body)
+   ===================================================== */
+body.light {
+  background: linear-gradient(45deg, #CFE8FF 0%, #D8F7E3 55%, #FFFBC9 100%);
+  background-attachment: fixed;
+}
+
+body.light .results-title {
+  color: #000;
+}
+
+/* =====================================================
+   TV MODE (adds class "tv-mode" to body)
+   ===================================================== */
+body.tv-mode .nav-links,
+body.tv-mode #schedule {
+  display: none;
+}
+
+body.tv-mode .navbar {
+  position: static;
+}
+
+body.tv-mode #leaderboard {
+  padding-top: 20px;
+}
+
+body.tv-mode .hero h1,
+body.tv-mode .hero h2 {
+  font-size: 48px;
+}
+
+body.tv-mode .hero p {
+  font-size: 26px;
+}
+
+body.tv-mode .live-pill,
+body.tv-mode .updates-btn {
+  font-size: 22px;
+}
+
+body.tv-mode .bars {
+  height: 75vh;
+}
+
+body.tv-mode .score {
+  font-size: 64px;
+}
+
+body.tv-mode .results-title {
+  font-size: 52px;
+}
+
+body.tv-mode .result-head h3 {
+  font-size: 44px;
+}
+
+body.tv-mode .placings li {
+  font-size: 24px;
+}
+
+/* =====================================================
+   ORGANIZATIONS
+   ===================================================== */
+#organizations {
+  padding: 40px 5% 100px;
+}
+
+.org-title {
+  margin: 0 0 40px;
+  text-align: center;
+  font-family: 'Times New Roman', serif;
+  font-size: 36px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.org-item {
+  max-width: 1150px;
+  margin: 0 auto 30px;
+}
+
+.org-item h3 {
+  margin: 0 0 10px;
+  font-family: 'Times New Roman', serif;
+  font-size: 34px;
+  font-style: italic;
+  font-weight: 700;
+  color: #fff;
+}
+
+.org-item p {
+  margin: 0;
+  font-family: 'Times New Roman', serif;
+  font-size: 22px;
+  line-height: 1.25;
+  text-align: justify;
+  color: #fff;
+}
+
+/* white text is unreadable on the pale light theme, so switch to black */
+body.light .org-title,
+body.light .org-item h3,
+body.light .org-item p {
+  color: #000;
+}
+
+/* TV mode: larger text, same as the other sections */
+body.tv-mode .org-title { font-size: 52px; }
+body.tv-mode .org-item h3 { font-size: 44px; }
+body.tv-mode .org-item p { font-size: 28px; }
+
+@media (max-width: 800px) {
+  .org-title { font-size: 28px; }
+  .org-item h3 { font-size: 24px; }
+  .org-item p { font-size: 17px; }
+}
+
+/* =====================================================
+   FAQS AND FOOTER
+   ===================================================== */
+.site-end {
+  margin: 0 0 60px 5%;
+  background: #0F1512;
+  color: #E8EEE9;
+}
+
+/* ---------- FAQ ---------- */
+.faq {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 40px;
+  padding: 50px 60px 70px;
+}
+
+.faq-title {
+  margin: 0;
+  font-family: 'Barlow Condensed', Impact, sans-serif;
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1;
+  color: #E8EEE9;
+}
+
+.faq-list details {
+  border-bottom: 1px solid #243029;
+}
+
+.faq-list details:first-child {
+  border-top: 1px solid #243029;
+}
+
+.faq-list summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 6px;
+  font-size: 17px;
+  font-weight: 600;
+  color: #E8EEE9;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq-list summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-list summary::before {
+  content: "›";
+  font-size: 24px;
+  line-height: 1;
+  color: #3DCC82;
+  transition: transform 0.2s ease;
+}
+
+.faq-list details[open] summary::before {
+  transform: rotate(90deg);
+}
+
+.faq-list summary:hover {
+  color: #3DCC82;
+}
+
+.faq-list details p {
+  margin: 0;
+  padding: 0 6px 18px 34px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #9AA7A0;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  padding: 40px 60px 50px;
+  background: #151C18;
+  border-top: 1px solid #243029;
+}
+
+.footer-left h3 {
+  margin: 0 0 10px;
+  font-family: 'Barlow Condensed', Impact, sans-serif;
+  font-size: 30px;
+  font-weight: 700;
+  color: #E8EEE9;
+}
+
+.footer-left p {
+  margin: 0 0 12px;
+  max-width: 420px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.footer-main {
+  color: #E8EEE9;
+}
+
+.footer-note {
+  color: #9AA7A0;
+}
+
+.footer-right {
+  justify-self: end;
+  width: 100%;
+  max-width: 420px;
+}
+
+.footer-right h4 {
+  margin: 0 0 18px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #E8EEE9;
+}
+
+.panel-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.panel-links a {
+  font-size: 15px;
+  font-weight: 600;
+  color: #3DCC82;
+  text-decoration: none;
+}
+
+.panel-links a:hover {
+  text-decoration: underline;
+}
+
+/* TV mode: the big screen only needs the scores */
+body.tv-mode .site-end {
+  display: none;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 800px) {
+  .site-end {
+    margin: 0 0 40px;
+  }
+
+  .faq {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 36px 24px 44px;
+  }
+
+  .faq-title {
+    font-size: 40px;
+  }
+
+  .site-footer {
+    grid-template-columns: 1fr;
+    padding: 32px 24px 40px;
+  }
+
+  .footer-right {
+    justify-self: start;
+  }
 }
