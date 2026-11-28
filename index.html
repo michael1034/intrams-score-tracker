@@ -2,13 +2,20 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Intramurals Standings</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Intrams Score Tracker</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+
+<body id="home">
+
+  <!-- ---------- Navbar ---------- -->
   <header class="navbar">
-    <a href="#home" class="logo"><img src="logo.png" alt="Intrams logo"></a>
+    <a href="#home" class="logo">
+    <img src="c:\Users\Lenovo\Downloads\logo.png" alt="Intrams logo">
+    </a>
+
     <nav>
       <ul class="nav-links">
         <li><a href="#leaderboard">Leaderboard</a></li>
@@ -18,60 +25,217 @@
         <li><a href="#faqs">FAQs</a></li>
       </ul>
     </nav>
+
     <div class="nav-buttons">
-      <button type="button" class="pill-btn" id="tv-btn">TV Mode</button>
-      <button type="button" class="pill-btn" id="theme-btn">Dark Theme</button>
-    </div>
+  <button class="pill-btn" id="tv-btn">TV Mode</button>
+  <button class="pill-btn" id="theme-btn">Light Theme</button>
+</div>
   </header>
 
-  <main id="home">
-  <section id="leaderboard" class="section">
-    <div class="hero">
-      <div>
-        <h1>VIVOMARISTA: University Intramurals 2026</h1>
-        <p>Sample data only</p>
+  <!-- ---------- Leaderboard ---------- -->
+  <main id="leaderboard">
+    <section class="hero">
+      <div class="hero-left">
+        <h1>Your School: University Intramurals 2026</h1>
+        <p class="updated">Updated <strong>00:38</strong> Manila time.</p>
+        <span class="live-pill">Live</span>
       </div>
+
       <div class="hero-right">
-        <h2 id="lead-text"></h2>
-        <a href="#history" class="outline-btn">See Latest Updates &rsaquo;</a>
+        <h2 id="lead-text">Loading scores...</h2>
+        <p id="events-count">0 events counted.</p>
+        <a href="#results" class="updates-btn">See Latest Updates ›</a>
+      </div>
+    </section>
+
+    <section class="bars" id="bars">
+      <div class="bar purple" data-team="Black Manta Rays"><span class="score">0.0</span></div>
+      <div class="bar yellow" data-team="Yellow Tamaraws"><span class="score">0.0</span></div>
+      <div class="bar red" data-team="Red Lions"><span class="score">0.0</span></div>
+      <div class="bar orange" data-team="Orange Foxes"><span class="score">0.0</span></div>
+      <div class="bar blue" data-team="White Wolves"><span class="score">0.0</span></div>
+    </section>
+  </main>
+
+  <!-- ---------- Schedule ---------- -->
+  <section id="schedule">
+    <h2 class="schedule-title">
+      Your School: University Intramurals 2026<br>
+      Detailed Schedule of Events
+    </h2>
+
+    <div class="schedule-controls">
+      <label class="search-box">
+        <span>🔍</span>
+        <input type="text" id="search" placeholder="Search...">
+      </label>
+
+      <div class="filters">
+        <span>Events:</span>
+        <button class="chip acads" data-category="acads">ACADS</button>
+        <button class="chip sports" data-category="sports">SPORTS</button>
+        <button class="chip socio" data-category="socio">SOCIO</button>
+        <button class="chip hiyas" data-category="hiyas">HIYAS</button>
       </div>
     </div>
-    <div class="chart" id="chart"></div>
-  </section>
 
-  <section id="schedule" class="section">
-    <h2>Kislap: University Intramurals 2026<br>Detailed Schedule of Events</h2>
-    <div class="tools">
-      <input type="search" id="search" placeholder="Search..." aria-label="Search events">
-      <div>
-        <button type="button" class="filter acads" data-cat="acads">ACADS</button>
-        <button type="button" class="filter sports" data-cat="sports">SPORTS</button>
-        <button type="button" class="filter socio" data-cat="socio">SOCIO</button>
-        <button type="button" class="filter hiyas" data-cat="hiyas">HIYAS</button>
+    <div class="carousel">
+      <button class="arrow prev" id="prev" aria-label="Previous day">&#10094;</button>
+
+      <div class="slides">
+
+        <!-- DAY 0 -->
+        <div class="day">
+          <h3 class="day-header">DAY 0 - DECEMBER 12, 2026 (SATURDAY)</h3>
+          <table class="schedule-table">
+            <thead>
+              <tr><th>TIME</th><th>EVENT</th><th>VENUE</th></tr>
+            </thead>
+            <tbody>
+              <tr data-category="sports">
+                <td class="time">7:30 AM to 5:30 PM</td>
+                <td class="event">Pickleball (ALUMNI)</td>
+                <td>CA1</td>
+              </tr>
+              <tr data-category="acads">
+                <td class="time">1:00 PM to 3:00 PM</td>
+                <td class="event cat-acads">Debate Seminar</td>
+                <td>RL Workshop Room</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- DAY 0.5 -->
+        <div class="day">
+          <h3 class="day-header">DAY 0.5 - DECEMBER 13, 2026 (SUNDAY)</h3>
+          <table class="schedule-table">
+            <thead>
+              <tr><th>TIME</th><th>EVENT</th><th>VENUE</th></tr>
+            </thead>
+            <tbody>
+              <tr data-category="other">
+                <td class="time">3:00 AM to 11:30 AM</td>
+                <td class="event">Marist Move: Fun Run for a Cause</td>
+                <td>Field</td>
+              </tr>
+              <tr data-category="sports">
+                <td class="time">8:00 PM to 3:00 PM</td>
+                <td class="event cat-sports">Basketball M&amp;W</td>
+                <td>CA1</td>
+              </tr>
+              <tr data-category="sports">
+                <td class="time">8:00 AM to 3:00 PM</td>
+                <td class="event cat-sports">Pickleball (Department &amp; Faculty)</td>
+                <td>CA1</td>
+              </tr>
+              <tr data-category="sports">
+                <td class="time">8:00 AM to 1:00 PM</td>
+                <td class="event cat-sports">Softball M&amp;W</td>
+                <td>Field</td>
+              </tr>
+              <tr data-category="sports">
+                <td class="time">3:00 PM</td>
+                <td class="event cat-sports">Alotanay</td>
+                <td>Field</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- To add more days, copy a whole <div class="day"> block here
+             and add one more dot below -->
+
       </div>
+
+      <button class="arrow next" id="next" aria-label="Next day">&#10095;</button>
     </div>
-    <div id="days"></div>
-    <div class="pager">
-      <button type="button" id="prev">&lsaquo; Prev</button>
-      <button type="button" id="next">Next &rsaquo;</button>
+
+    <div class="dots" id="dots">
+      <button class="dot active" aria-label="Day 1"></button>
+      <button class="dot" aria-label="Day 2"></button>
     </div>
   </section>
 
-  <section id="history" class="section"><h2>Latest Results</h2></section>
-  <section id="organizations" class="section"><h2>Organizations</h2></section>
-  <section id="faqs" class="section">
-    <h2>Questions</h2>
-    <details>
-      <summary>Why is a result not here yet?</summary>
-      <p>Results are published only after COA verifies them and the release delay has passed.</p>
-    </details>
-    <details>
-      <summary>Who decides the official results?</summary>
-      <p>Only COA approves, rejects or corrects an official result.</p>
-    </details>
+  <!-- ---------- Latest Results ---------- -->
+  <section id="results">
+    <h2 class="results-title">Latest Results</h2>
+    <div class="results-grid" id="results-grid"></div>
   </section>
-</main>
 
+  <!-- Order matters: data first, then results, then the rest -->
+  <script src="data.js"></script>
+  <script src="results.js"></script>
   <script src="script.js"></script>
+
+  <!-- ---------- Organizations ---------- -->
+<section id="organizations">
+  <h2 class="org-title">Organizations</h2>
+
+  <article class="org-item">
+    <h3>How are the results being handled?</h3>
+    <p>
+      Results are recorded on-site by SSG volunteers and validated exclusively
+      by the Commission on Audit (COA). Once approved, scores will be published
+      to this page after an official review.
+    </p>
+  </article>
+</section>
+<!-- ---------- FAQs and footer ---------- -->
+<div class="site-end">
+
+  <section id="faqs" class="faq">
+    <h2 class="faq-title">Questions</h2>
+
+    <div class="faq-list">
+      <details>
+        <summary>Why is a result not here yet?</summary>
+        <p>Results are published only after the Commission on Audit (COA) has validated them. This can take a while after an event ends.</p>
+      </details>
+
+      <details>
+        <summary>Who decides the official results?</summary>
+        <p>Results are recorded on-site by SSG volunteers and validated exclusively by the COA.</p>
+      </details>
+
+      <details>
+        <summary>What if a released result is corrected?</summary>
+        <p>The result card and the leaderboard are updated with the corrected placements and points.</p>
+      </details>
+
+      <details>
+        <summary>What happens when two departments tie?</summary>
+        <p>Tie-breaking follows the official rules set by the organizers. Replace this text with your actual rule.</p>
+      </details>
+
+      <details>
+        <summary>Does this page collect my data?</summary>
+        <p>No. This page shows department standings only and collects no personal data.</p>
+      </details>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-left">
+      <h3>NDDU Intramurals</h3>
+      <p class="footer-main">Only results verified by COA count toward these standings.</p>
+      <p class="footer-note">This page shows department standings only, sets no cookies and collects no personal data.</p>
+    </div>
+
+    <div class="footer-right">
+      <h4>Sign in for staff, volunteers and judges</h4>
+      <ul class="panel-links">
+        <li><a href="#">JPG panel</a></li>
+        <li><a href="#">SSG panel</a></li>
+        <li><a href="#">COA panel</a></li>
+        <li><a href="#">TVP panel</a></li>
+        <li><a href="#">Volunteer app</a></li>
+        <li><a href="#">Judge app</a></li>
+      </ul>
+    </div>
+  </footer>
+
+</div>
+
 </body>
 </html>

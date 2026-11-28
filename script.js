@@ -1,110 +1,296 @@
-
+/* =====================================================
+   1. DATA: the only part you edit when results come out
+   ===================================================== */
 const teams = [
-  { name: "Black Manta Rays", points: 110, color: "#4b32b8" },
-  { name: "Yellow Tamaraws",  points: 113, color: "#8a6a00" },
-  { name: "Red Lions",        points: 130, color: "#b3161b" },
-  { name: "Orange Foxes",     points: 111, color: "#b84d12" },
-  { name: "White Wolves",     points: 104, color: "#1272a3" },
+  { name: "Black Manta Rays", base: 0 },
+  { name: "Yellow Tamaraws", base: 0 },
+  { name: "Red Lions", base: 0 },
+  { name: "Orange Foxes", base: 0 },
+  { name: "White Wolves", base: 0 }
 ];
 
-function renderChart() {
-  const chart = document.getElementById("chart");
-  const max = Math.max(...teams.map(t => t.points), 1);
+// countsForLeaderboard: true  -> points are added to the leaderboard
+// countsForLeaderboard: false -> shown in the cards, but no points added
+// To add a result, copy one { ... } block, add a comma after the previous one.
+const results = [
+  {
+    event: "Futsal",
+    category: "sports",
+    releasedAt: "2026-11-28T00:38:00+08:00",
+    countsForLeaderboard: true,
+    placements: [
+      { team: "Red Lions", points: 10 },
+      { team: "Orange Foxes", points: 8 },
+      { team: "Black Manta Rays", points: 6 },
+      { team: "Yellow Tamaraws", points: 4 },
+      { team: "White Wolves", points: 2 }
+    ]
+  },
+  {
+    event: "Pas De Deux",
+    category: "socio",
+    releasedAt: "2026-11-27T23:00:00+08:00",
+    countsForLeaderboard: true,
+    placements: [
+      { team: "Black Manta Rays", points: 10 },
+      { team: "Yellow Tamaraws", points: 8 },
+      { team: "White Wolves", points: 6 },
+      { team: "Orange Foxes", points: 4 },
+      { team: "Red Lions", points: 2 }
+    ]
+  },
+  {
+    event: "Drama Skit",
+    category: "acads",
+    releasedAt: "2026-11-02T10:00:00+08:00",
+    countsForLeaderboard: false,
+    placements: [
+      { team: "Red Lions", points: 0 },
+      { team: "Orange Foxes", points: 0 },
+      { team: "Black Manta Rays", points: 0 },
+      { team: "Yellow Tamaraws", points: 0 },
+      { team: "White Wolves", points: 0 }
+    ]
+  }
+];
 
-  chart.innerHTML = teams.map(t => `
-    <div class="bar" style="height:${(t.points / max) * 100}%; background:${t.color}">
-      ${t.points.toFixed(1)}
-      <span>${t.name}</span>
-    </div>
+/* =====================================================
+   2. LEADERBOARD AND RESULT CARDS
+   ===================================================== */
+const RANKS = ["1ST", "2ND", "3RD", "4TH", "5TH"];
+
+function formatTime(iso) {
+  return new Date(iso).toLocaleTimeString("en-GB", {
+    hour: "2-digit", minute: "2-digit", timeZone: "Asia/Manila"
+  });
+}
+
+function formatReleased(iso) {
+  const d = new Date(iso);
+  const withinDay = Date.now() - d.getTime() < 24 * 60 * 60 * 1000;
+
+  if (withinDay) {
+    return "Released " + formatTime(iso);
+  }
+  return "Released " + d.toLocaleDateString("en-US", {
+    month: "short", day: "numeric", timeZone: "Asia/Manila"
+  });
+}
+
+function computeTotals() {
+  const totals = {};
+  teams.forEach(t => { totals[t.name] = t.base; });
+
+  results.forEach(r => {
+    if (!r.countsForLeaderboard) return;
+    r.placements.forEach(p => {
+      totals[p.team] = (totals[p.team] ?? 0) + p.points;
+    });
+  });
+
+  return totals;
+}
+
+function renderLeaderboard() {
+  const totals = computeTotals();
+  const highest = Math.max(...Object.values(totals), 1);
+
+  document.querySelectorAll(".bar").forEach(bar => {
+    const total = totals[bar.dataset.team] ?? 0;
+    bar.style.height = Math.max((total / highest) * 100, 5) + "%";
+    bar.querySelector(".score").textContent = total.toFixed(1);
+  });
+
+  const ranked = Object.entries(totals).sort((a, b) => b[1] - a[1]);
+  const leadText = document.getElementById("lead-text");
+
+  if (leadText && ranked.length >= 2) {
+    const gap = ranked[0][1] - ranked[1][1];
+    leadText.textContent = gap === 0
+      ? `${ranked[0][0]} and ${ranked[1][0]} are tied at ${ranked[0][1].toFixed(1)} points.`
+      : `${ranked[0][0]} lead ${ranked[1][0]} by ${gap.toFixed(1)} points.`;
+  }
+
+  const counted = results.filter(r => r.countsForLeaderboard).length;
+  const eventsCount = document.getElementById("events-count");
+  if (eventsCount) eventsCount.textContent = `${counted} events counted.`;
+
+  const newest = [...results].sort(
+    (a, b) => new Date(b.releasedAt) - new Date(a.releasedAt)
+  )[0];
+  const updated = document.querySelector(".updated strong");
+  if (updated && newest) updated.textContent = formatTime(newest.releasedAt);
+}
+
+function renderResults() {
+  const grid = document.getElementById("results-grid");
+  if (!grid) return;
+
+  const newestFirst = [...results].sort(
+    (a, b) => new Date(b.releasedAt) - new Date(a.releasedAt)
+  );
+
+  grid.innerHTML = newestFirst.map(r => `
+    <article class="result-card">
+      <header class="result-head">
+        <span class="tag ${r.category}">${r.category.toUpperCase()}</span>
+        <h3>${r.event}</h3>
+        <span class="released">${formatReleased(r.releasedAt)}</span>
+      </header>
+      <ol class="placings">
+        ${r.placements.map((p, i) => `
+          <li>
+            <span class="rank">${RANKS[i]}</span>
+            <span class="team">${p.team}</span>
+            <span class="pts">${r.countsForLeaderboard ? p.points + " PTS" : "NO PTS"}</span>
+          </li>
+        `).join("")}
+      </ol>
+    </article>
   `).join("");
 }
 
-function renderLead() {
-  // copy first so the chart order stays the same
-  const [first, second] = [...teams].sort((a, b) => b.points - a.points);
-  const gap = (first.points - second.points).toFixed(1);
-  document.getElementById("lead-text").textContent =
-    gap === "0.0"
-      ? `${first.name} and ${second.name} are tied.`
-      : `${first.name} leads ${second.name} by ${gap} points.`;
+renderLeaderboard();
+renderResults();
+
+/* =====================================================
+   3. SCHEDULE: search and filter chips
+   ===================================================== */
+const searchInput = document.getElementById("search");
+const chips = document.querySelectorAll(".chip");
+const rows = document.querySelectorAll(".schedule-table tbody tr");
+const days = document.querySelectorAll(".day");
+
+let activeCategory = null;
+
+function filterRows() {
+  const text = searchInput ? searchInput.value.trim().toLowerCase() : "";
+
+  rows.forEach(row => {
+    const matchesText = row.textContent.toLowerCase().includes(text);
+    const matchesCategory =
+      activeCategory === null || row.dataset.category === activeCategory;
+
+    row.style.display = matchesText && matchesCategory ? "" : "none";
+  });
+
+  // Hide a whole day if none of its rows are visible
+  days.forEach(day => {
+    const dayRows = Array.from(day.querySelectorAll("tbody tr"));
+    const hasVisibleRow = dayRows.some(row => row.style.display !== "none");
+    day.style.display = hasVisibleRow ? "" : "none";
+  });
 }
 
-const themeBtn = document.getElementById("theme-btn");
-themeBtn.addEventListener("click", () => {
-  const dark = document.body.classList.toggle("dark");
-  themeBtn.textContent = dark ? "Light Theme" : "Dark Theme";
-});
+if (searchInput) searchInput.addEventListener("input", filterRows);
 
-// TV mode: press Esc to exit
-document.getElementById("tv-btn").addEventListener("click", () => {
-  document.body.classList.add("tv");
-});
-document.addEventListener("keydown", e => {
-  if (e.key === "Escape") document.body.classList.remove("tv");
-});
+chips.forEach(chip => {
+  chip.addEventListener("click", () => {
+    const category = chip.dataset.category;
 
-renderChart();
-renderLead();
+    // Clicking the active chip again turns the filter off
+    activeCategory = activeCategory === category ? null : category;
 
-const schedule = [
-  { day: "DAY 0 - December 12, 2026 (Saturday)", events: [
-    ["7:30 AM to 5:30 PM", "Pickleball (Alumni)", "CA1", ""],
-    ["1:00 PM to 3:00 PM", "Debate Seminar", "RL Workshop Room", "acads"],
-  ]},
-  { day: "DAY 0.5 - December 13, 2026 (Sunday)", events: [
-    ["3:00 AM to 11:30 AM", "Marist Move: Fun Run for a Cause", "Field", ""],
-    ["8:00 AM to 3:00 PM", "Basketball M&W", "CA1", "sports"],
-    ["8:00 AM to 3:00 PM", "Pickleball (Department & Faculty)", "CA1", "sports"],
-    ["8:00 AM to 1:00 PM", "Softball M&W", "Field", "sports"],
-    ["3:00 PM", "Alotanay", "Field", "sports"],
-  ]},
-];
+    chips.forEach(c =>
+      c.classList.toggle("active", c.dataset.category === activeCategory)
+    );
 
-let page = 0;
-let category = "";
-const perPage = 1;
-const search = document.getElementById("search");
-const prev = document.getElementById("prev");
-const next = document.getElementById("next");
-
-function renderSchedule() {
-  const word = search.value.toLowerCase();
-  const found = schedule
-    .map(d => ({
-      day: d.day,
-      events: d.events.filter(([time, name, venue, cat]) =>
-        name.toLowerCase().includes(word) && (!category || cat === category)),
-    }))
-    .filter(d => d.events.length > 0);
-
-  const shown = found.slice(page * perPage, (page + 1) * perPage);
-
-  document.getElementById("days").innerHTML = shown.map(d => `
-    <table>
-      <caption>${d.day}</caption>
-      <tr><th>TIME</th><th>EVENT</th><th>VENUE</th></tr>
-      ${d.events.map(([time, name, venue, cat]) => `
-        <tr><td>${time}</td><td class="${cat}">${name}</td><td>${venue}</td></tr>
-      `).join("")}
-    </table>
-  `).join("") || "<p>No events found.</p>";
-
-  prev.disabled = page === 0;
-  next.disabled = (page + 1) * perPage >= found.length;
-}
-
-search.addEventListener("input", () => { page = 0; renderSchedule(); });
-prev.addEventListener("click", () => { page--; renderSchedule(); });
-next.addEventListener("click", () => { page++; renderSchedule(); });
-
-document.querySelectorAll(".filter").forEach(btn => {
-  btn.addEventListener("click", () => {
-    category = category === btn.dataset.cat ? "" : btn.dataset.cat;
-    document.querySelectorAll(".filter").forEach(b =>
-      b.classList.toggle("active", b.dataset.cat === category));
-    page = 0;
-    renderSchedule();
+    filterRows();
   });
 });
 
-renderSchedule();
+/* =====================================================
+   4. SCHEDULE: arrows and dashes
+   ===================================================== */
+const dots = document.querySelectorAll(".dot");
+const prevBtn = document.getElementById("prev");
+const nextBtn = document.getElementById("next");
+
+let currentDay = 0;
+
+function setActiveDot(index) {
+  currentDay = index;
+  dots.forEach((dot, i) => dot.classList.toggle("active", i === index));
+}
+
+function goToDay(index) {
+  if (days.length === 0) return;
+
+  const target = Math.max(0, Math.min(index, days.length - 1));
+  days[target].scrollIntoView({ behavior: "smooth", block: "start" });
+  setActiveDot(target);
+}
+
+if (prevBtn) prevBtn.addEventListener("click", () => goToDay(currentDay - 1));
+if (nextBtn) nextBtn.addEventListener("click", () => goToDay(currentDay + 1));
+
+dots.forEach((dot, i) => {
+  dot.addEventListener("click", () => goToDay(i));
+});
+
+// Highlight the dash of whichever day is in the middle of the screen
+const observer = new IntersectionObserver(
+  entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        setActiveDot(Array.from(days).indexOf(entry.target));
+      }
+    });
+  },
+  { rootMargin: "-40% 0px -50% 0px" }
+);
+
+days.forEach(day => observer.observe(day));
+
+/* =====================================================
+   5. THEME AND TV MODE
+   ===================================================== */
+const themeBtn = document.getElementById("theme-btn");
+const tvBtn = document.getElementById("tv-btn");
+
+function saveSetting(key, value) {
+  try { localStorage.setItem(key, value); } catch (e) {}
+}
+
+function readSetting(key) {
+  try { return localStorage.getItem(key); } catch (e) { return null; }
+}
+
+/* ---------- Light / dark theme ---------- */
+function applyTheme(isLight) {
+  document.body.classList.toggle("light", isLight);
+  if (themeBtn) themeBtn.textContent = isLight ? "Dark Theme" : "Light Theme";
+  saveSetting("theme", isLight ? "light" : "dark");
+}
+
+if (themeBtn) {
+  themeBtn.addEventListener("click", () => {
+    applyTheme(!document.body.classList.contains("light"));
+  });
+}
+
+applyTheme(readSetting("theme") === "light");
+
+/* ---------- TV mode ---------- */
+function setTvMode(on) {
+  document.body.classList.toggle("tv-mode", on);
+  if (tvBtn) tvBtn.textContent = on ? "Exit TV Mode" : "TV Mode";
+}
+
+if (tvBtn) {
+  tvBtn.addEventListener("click", () => {
+    const turningOn = !document.body.classList.contains("tv-mode");
+    setTvMode(turningOn);
+
+    if (turningOn && document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen().catch(() => {});
+    } else if (!turningOn && document.fullscreenElement) {
+      document.exitFullscreen();
+    }
+  });
+}
+
+// Pressing Esc leaves fullscreen, so leave TV mode too
+document.addEventListener("fullscreenchange", () => {
+  if (!document.fullscreenElement) setTvMode(false);
+});
